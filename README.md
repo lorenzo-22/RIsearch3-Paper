@@ -65,6 +65,26 @@ pdflatex -jobname=main '\pdfmapfile{+fontawesome5.map}\input{main}'
 Check the logs for `undefined` references or citations, and the PDFs for `??`
 or `[?]`, before committing them.
 
+### Figure 1 as a standalone file
+
+`figures/fig1.tex` typesets Figure 1 (`figures/summary.tex`) alone on a page cut
+to the figure, scaled to the 185 mm text width as in `main.pdf`, so its printed
+font sizes match the manuscript. Rebuild it and its 1200 dpi TIFF whenever
+`summary.tex` changes. Run from the repository root:
+
+```bash
+pdflatex -output-directory=figures figures/fig1.tex
+pdftoppm -tiff -tiffcompression lzw -r 1200 -singlefile figures/fig1.pdf figures/fig1
+grep -A1 FIG1 figures/fig1.log   # natural and printed size of the figure
+rm figures/fig1.aux figures/fig1.log figures/fig1.out
+```
+
+OUP requires printed text of at least 7 pt. Text in `summary.tex` is set in
+`\small` (7 pt) and the figure is scaled up about 1.05x to the text width, so it
+prints at about 7.3 pt. If edits make the figure's natural width exceed the text
+width (526 pt), the scale drops below 1 and `\small` prints under 7 pt; the
+`FIG1` log line shows both widths.
+
 ### Alternative: Tectonic
 
 `mise.toml` pins [Tectonic](https://tectonic-typesetting.github.io), which needs no
@@ -89,7 +109,7 @@ on older systems such as Debian 12; use `pdflatex` there.
 | `supplementary.aux` | Committed on purpose: `main.tex` reads the supplement's labels from it (see Overleaf below) |
 | `main.pdf`, `supplementary.pdf` | Built manuscript and supplement |
 | `reference.bib` | Bibliography |
-| `figures/` | Figures as PDF (included) with SVG sources; `summary.tex` is the TikZ source of Figure 1 |
+| `figures/` | Figures as PDF (included) with SVG sources and 1200 dpi TIFFs; `summary.tex` is the TikZ source of Figure 1, and `fig1.tex` renders it standalone as `fig1.pdf` and `fig1.tif` (see Build) |
 | `oup-authoring-template.cls`, `oup-*.bst` | OUP journal class and BibTeX styles (vendored) |
 | `mise.toml` | Pinned Tectonic and build tasks (alternative build) |
 
