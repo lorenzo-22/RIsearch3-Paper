@@ -6,16 +6,16 @@
 %   \usetikzlibrary{arrows.meta,positioning,backgrounds,fit,calc}
 
 % ── Palette (matches the package's two-tool colour identity) ─────────────────
-\definecolor{CoreBlue}{RGB}{179,208,232}     % RIsearch fill
-\definecolor{CoreBorder}{RGB}{68,114,196}    % RIsearch border
-\definecolor{PipeGreen}{RGB}{198,224,180}    % siOFF fill
-\definecolor{PipeBorder}{RGB}{83,153,51}     % siOFF border
-\definecolor{CodeBg}{RGB}{246,246,248}       % code-snippet background
-\definecolor{CodeBd}{RGB}{200,200,205}       % code-snippet border
-\definecolor{ChanBg}{RGB}{255,255,255}       % install-channel chip
-\definecolor{InkGray}{RGB}{70,70,70}
-\definecolor{VrnaGold}{RGB}{229,178,72}      % ViennaRNA accent
-\definecolor{NclsPlum}{RGB}{150,110,170}     % NCLS accent
+\definecolor{CoreBlue}{RGB}{179,208,232}% RIsearch fill
+\definecolor{CoreBorder}{RGB}{68,114,196}% RIsearch border
+\definecolor{PipeGreen}{RGB}{198,224,180}% siOFF fill
+\definecolor{PipeBorder}{RGB}{83,153,51}% siOFF border
+\definecolor{CodeBg}{RGB}{246,246,248}% code-snippet background
+\definecolor{CodeBd}{RGB}{200,200,205}% code-snippet border
+\definecolor{ChanBg}{RGB}{255,255,255}% install-channel chip
+\definecolor{InkGray}{RGB}{70,70,70}%
+\definecolor{VrnaGold}{RGB}{229,178,72}% ViennaRNA accent
+\definecolor{NclsPlum}{RGB}{150,110,170}% NCLS accent
 
 \begin{tikzpicture}[
   font=\sffamily,
@@ -30,18 +30,18 @@
   },
   info/.style={
     rounded corners=3pt, draw=#1!55, line width=0.5pt, fill=#1!8,
-    align=left, inner sep=5pt, font=\sffamily\scriptsize, text=black,
+    align=left, inner sep=5pt, font=\sffamily\small, text=black,
   },
   code/.style={
     rounded corners=3pt, draw=CodeBd, line width=0.5pt, fill=CodeBg,
-    align=left, inner sep=4pt, font=\ttfamily\scriptsize, text=black,
+    align=left, inner sep=4pt, font=\ttfamily\small, text=black,
   },
   chip/.style={
     rounded corners=3pt, draw=#1, line width=0.7pt, fill=ChanBg,
-    align=center, inner sep=3pt, font=\sffamily\scriptsize\bfseries, text=#1,
+    align=center, inner sep=3pt, font=\sffamily\small\bfseries, text=#1,
   },
   flow/.style={->, line width=1pt, draw=#1},
-  caplbl/.style={font=\sffamily\scriptsize, text=InkGray, align=center},
+  caplbl/.style={font=\sffamily\small, text=InkGray, align=center},
 ]
 
 % column centres (shared by both lanes so the two rows line up vertically)
@@ -132,14 +132,14 @@
    \ \ \ -t annot.gtf -a access/ \textbackslash\\
    \ \ \ --temperature 37 -o off.tsv\\[2pt]
    \# or: sioff -c run.yaml};
-\node[stage=CoreBorder, text width=4.4cm, anchor=north, font=\sffamily\scriptsize\bfseries]
+\node[stage=CoreBorder, text width=4.55cm, anchor=north, font=\sffamily\small\bfseries]
   (st-search) at ([yshift=-4pt]ro-run-cmd.south) {1. RIsearch index + search (in-process)};
-\node[stage=NclsPlum, text width=4.4cm, anchor=north, font=\sffamily\scriptsize\bfseries, fill=NclsPlum!18, draw=NclsPlum]
+\node[stage=NclsPlum, text width=4.55cm, anchor=north, font=\sffamily\small\bfseries, fill=NclsPlum!18, draw=NclsPlum]
   (st-isect) at ([yshift=-3pt]st-search.south) {2. Intersect annotation \textbullet\ NCLS};
-\node[stage=VrnaGold, text width=4.4cm, anchor=north, font=\sffamily\scriptsize\bfseries, fill=VrnaGold!22, draw=VrnaGold]
+\node[stage=VrnaGold, text width=4.55cm, anchor=north, font=\sffamily\small\bfseries, fill=VrnaGold!22, draw=VrnaGold]
   (st-acc) at ([yshift=-3pt]st-isect.south) {3. Accessibility \textbullet\ ViennaRNA API};
-\node[stage=PipeBorder, text width=4.4cm, anchor=north, font=\sffamily\scriptsize\bfseries]
-  (st-prob) at ([yshift=-3pt]st-acc.south) {4. Boltzmann partition function $Z_s$};
+\node[stage=PipeBorder, text width=4.55cm, anchor=north, font=\sffamily\small\bfseries]
+  (st-prob) at ([yshift=-3pt]st-acc.south) {4. Boltzmann partition function $Z_{\raisebox{-0.8pt}{\small$s$}}$};
 \node[draw=PipeBorder!45, line width=0.6pt, rounded corners=6pt,
       fit=(ro-run)(ro-run-cmd)(st-search)(st-prob), inner sep=4pt] (ro-run-box) {};
 
@@ -180,4 +180,4 @@
   at ([yshift=-0.3cm]$(cdrop)!0.5!(ccorr)$)
   {same engine, same process};
 
-\end{tikzpicture}
+\end{tikzpicture}%

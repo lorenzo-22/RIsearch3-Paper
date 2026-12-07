@@ -1,0 +1,32 @@
+% Standalone Figure 1 (figures/summary.tex) at final print size: one page whose
+% size is exactly the figure, scaled to \textwidth (185 mm) as in main.tex.
+% Build from the repository root:
+%   pdflatex -output-directory=figures figures/fig1.tex
+%   pdftoppm -tiff -tiffcompression lzw -r 1200 -singlefile figures/fig1.pdf figures/fig1
+\documentclass[unnumsec,webpdf,contemporary,large]{oup-authoring-template}
+
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,backgrounds,fit,calc}
+
+\newsavebox\figbox
+\newlength\fignatwd
+\newlength\figwd
+\newlength\fight
+
+\begin{document}
+\sbox\figbox{\input{figures/summary}}%
+\setlength\fignatwd{\wd\figbox}%
+\sbox\figbox{\resizebox{\textwidth}{!}{\input{figures/summary}}}%
+\setlength\figwd{\wd\figbox}%
+\setlength\fight{\dimexpr\ht\figbox+\dp\figbox\relax}%
+\typeout{FIG1: natural width \the\fignatwd, textwidth \the\textwidth,
+  printed \the\figwd\space x \the\fight}%
+% The class sets the page size at every shipout; override it afterwards.
+\AddToHook{shipout/before}{%
+  \global\pdfpagewidth=\figwd
+  \global\pdfpageheight=\fight}%
+\hoffset=-1in
+\voffset=-1in
+\shipout\box\figbox
+\end{document}
