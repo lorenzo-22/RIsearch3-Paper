@@ -28,7 +28,8 @@
 % JG: make affiliations precisely as in the main manuscript.
 \author{Stefano Roncelli$^{1}$, Lorenzo Favaro$^{1}$, Christian Anthon$^{1}$, Jan Gorodkin$^{1,\ast}$\\[6pt]
   \small $^{1}$Center for non-coding RNA in Technology and Health, Section for Health Data Science and AI,\\
-  \small Department of Public Health, University of Copenhagen, Thorvaldsensvej 57, 1871 Frederiksberg, Denmark\\[2pt]
+  \small Department of Public Health, University of Copenhagen,\\
+  \small Thorvaldsensvej 57, 1871 Frederiksberg, Denmark\\[2pt]
   \small $^{\ast}$Corresponding author. \href{mailto:gorodkin@rth.dk}{gorodkin@rth.dk}}
 \date{}
 
@@ -378,7 +379,7 @@ Per-transcript expression weights for the H1299 (NCI-H1299, large-cell lung carc
 The SDRF file was queried to identify the single H1299 paired-end run, yielding accession \texttt{SRR8615898} (R1: 4.7\,GB; R2: 4.8\,GB).
 
 \paragraph{Reference genome and annotation.}
-GENCODE~v47 was used as the reference (GRCh38 coordinate space): \texttt{gencode.v47.transcripts.fa.gz} for Salmon index construction and \texttt{gencode.v47.annotation.gtf.gz} for transcript coordinates.
+GENCODE~v47 was used as the reference (GRCh38 coordinate space): \nolinkurl{gencode.v47.transcripts.fa.gz} for Salmon index construction and \nolinkurl{gencode.v47.annotation.gtf.gz} for transcript coordinates.
 
 \paragraph{Quantification.}
 A Salmon~v1.10.3 quasi-mapping index was built from the GENCODE transcript sequences with the \texttt{-{}-gencode} flag (strips pipe-delimited header fields so transcript IDs match the GTF).
@@ -440,7 +441,7 @@ The results of this benchmark are presented in \cref{sec:pipeline-benchmark}.
 \subsection{Accessibility pre-computation}\label{sec:accessibility-method}
 
 The legacy pipeline computed per-nucleotide RNA opening energies with a Python~2.7 script that wrapped the \texttt{RNAplfold} executable (ViennaRNA~2.5.1) as a subprocess, emitting two flat \texttt{uint8} binary files per chromosome (one per strand).
-siOFF's \texttt{accessibility} subcommand reproduces the same folding parameters ($W{=}80$, $L{=}40$, $u{=}30$) through the ViennaRNA~2.7.2 Python API directly, without spawning subprocesses: for each chromosome the call \texttt{RNA.fold\_compound(...).probs\_window(...)} returns per-position unpaired-probability vectors at the specified temperature (default $37\,^\circ$C, set via \texttt{-{}-temperature}), from which opening energies $O_i = -RT\ln p_i$ are computed in-process and written, for each strand, as a single \texttt{uint8} NumPy array of opening energies $\times 10$ holding all chromosomes back to back (one byte per position and unpaired-region length, as in the legacy files), with an index file holding the per-chromosome offsets and the exact values of the few entries above 25.5\,kcal/mol; the off-target stage memory-maps these arrays without conversion.
+siOFF's \texttt{accessibility} subcommand reproduces the same folding parameters ($W{=}80$, $L{=}40$, $u{=}30$) through the ViennaRNA~2.7.2 Python API directly, without spawning subprocesses: for each chromosome the call \nolinkurl{RNA.fold_compound(...).probs_window(...)} returns per-position unpaired-probability vectors at the specified temperature (default $37\,^\circ$C, set via \texttt{-{}-temperature}), from which opening energies $O_i = -RT\ln p_i$ are computed in-process and written, for each strand, as a single \texttt{uint8} NumPy array of opening energies $\times 10$ holding all chromosomes back to back (one byte per position and unpaired-region length, as in the legacy files), with an index file holding the per-chromosome offsets and the exact values of the few entries above 25.5\,kcal/mol; the off-target stage memory-maps these arrays without conversion.
 The corresponding full-genome benchmark is reported in \cref{sec:accessibility-benchmark}.
 
 \section{Temperature dependent energy parameters}\label{sec:energy-params}
